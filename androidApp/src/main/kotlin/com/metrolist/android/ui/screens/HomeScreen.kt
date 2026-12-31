@@ -487,29 +487,35 @@ private fun ZenvyHomeHero() {
             .padding(horizontal = 16.dp, vertical = 10.dp)
             .background(
                 brush = Brush.linearGradient(
-                    colors = listOf(Color(0xFF351B2B), Color(0xFF171923), Color(0xFF20283A)),
+                    colors = listOf(
+                        Color(0xFF5B1D72),
+                        Color(0xFFB52D83),
+                        Color(0xFF293C91),
+                        Color(0xFF126C83),
+                    ),
                 ),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(28.dp),
             )
-            .padding(horizontal = 22.dp, vertical = 22.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
+            .padding(horizontal = 22.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Text(
-            text = "YOUR MUSIC. YOUR MOOD.",
+            text = "ZENVY • MADE FOR YOUR MOOD",
             style = MaterialTheme.typography.labelMedium,
-            color = Color(0xFFFFA6C8),
+            color = Color(0xFFFFD5F0),
             fontWeight = FontWeight.Bold,
         )
         Text(
             text = "Feel every beat.",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge,
             color = Color.White,
             fontWeight = FontWeight.ExtraBold,
         )
         Text(
-            text = "Discover something that sounds like you.",
+            text = "Fresh sounds. Every side of you.",
             style = MaterialTheme.typography.bodyMedium,
-            color = Color(0xFFD4D0D8),
+            color = Color(0xFFF3E8FF),
+            fontWeight = FontWeight.Medium,
         )
     }
 }
