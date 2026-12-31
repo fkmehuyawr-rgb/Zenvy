@@ -11,9 +11,9 @@ from pathlib import Path
 # Distribution variant: (Gradle variant AGP writes into output-metadata.json, APK name).
 VARIANTS = {
     "debug": ("standardDebug", "Zenvy-android-{version}-debug.apk"),
-    "release": ("standardRelease", "Metrolist.apk"),
+    "release": ("standardRelease", "Zenvy.apk"),
     # Name the release artifact after its product flavor.
-    "foss": ("fossRelease", "Metrolist-foss.apk"),
+    "foss": ("fossRelease", "Zenvy-foss.apk"),
 }
 
 # F-Droid rejects self-updating, tracking and proprietary code, so none of it may reach the FOSS APK.
