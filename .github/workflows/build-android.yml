@@ -1,6 +1,9 @@
 name: Build Android
 
 on:
+  push:
+    branches:
+      - zenvy-home-preview
   workflow_dispatch:
     inputs:
       variant:
@@ -22,7 +25,7 @@ jobs:
       contents: read
     with:
       variant: ${{ inputs.variant || 'debug' }}
-      upload-artifact: ${{ github.event_name == 'workflow_dispatch' }}
+      upload-artifact: true
       require-signing: ${{ inputs.variant != 'debug' }}
       cache-read-only: ${{ github.event_name == 'pull_request' }}
     secrets:
