@@ -284,8 +284,8 @@ jobs:
           docker run --rm -v "$PWD/scripts:/scripts:ro" -v "$RUNNER_TEMP/fdroid:/out" \
             registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie \
             bash /scripts/fdroid_rebuild.sh "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$(git rev-parse HEAD)" "$APP_VERSION" "$version_code"
-          sha256sum dist/Metrolist-foss.apk "$RUNNER_TEMP/fdroid/Metrolist-foss-unsigned.apk"
-          cmp dist/Metrolist-foss.apk "$RUNNER_TEMP/fdroid/Metrolist-foss-unsigned.apk"
+          sha256sum dist/Zenvy-foss.apk "$RUNNER_TEMP/fdroid/Metrolist-foss-unsigned.apk"
+          cmp dist/Zenvy-foss.apk "$RUNNER_TEMP/fdroid/Metrolist-foss-unsigned.apk"
 
       - name: Sign the universal APK
         if: inputs.assemble && inputs.variant != 'debug'
@@ -300,9 +300,9 @@ jobs:
           set -euo pipefail
           aligners=("$ANDROID_HOME"/build-tools/*/zipalign)
           tools=$(dirname "${aligners[-1]}")
-          apk=dist/Metrolist-foss.apk
+          apk=dist/Zenvy-foss.apk
           if [[ "$BUILD_VARIANT" == release ]]; then
-            apk=dist/Metrolist.apk
+            apk=dist/Zenvy.apk
             "$tools/zipalign" -z 4 "$apk" "$RUNNER_TEMP/aligned.apk"
             mv "$RUNNER_TEMP/aligned.apk" "$apk"
           fi
@@ -330,7 +330,7 @@ jobs:
         run: |
           docker run --rm -v "$PWD/scripts:/scripts:ro" -v "$PWD/dist:/dist:ro" -v "$RUNNER_TEMP/fdroid:/rebuild:ro" \
             registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie \
-            bash /scripts/verify_fdroid_signature.sh /dist/Metrolist-foss.apk /rebuild/Metrolist-foss-unsigned.apk
+            bash /scripts/verify_fdroid_signature.sh /dist/Zenvy-foss.apk /rebuild/Metrolist-foss-unsigned.apk
 
       - name: Upload Android artifact
         if: inputs.assemble && inputs.upload-artifact
