@@ -261,7 +261,7 @@ fun HomeContent(
             cacheWindow = if (isDesktop) LazyListDefaults.cacheWindow(listState) else mobileCacheWindow,
             modifier = Modifier.fillMaxSize().nestedScroll(scrollConnection).desktopArrowScroll(listState),
             contentPadding = contentPadding,
-            verticalArrangement = Arrangement.spacedBy(if (isWide) 16.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (isWide) 20.dp else 14.dp),
         ) {
             header?.invoke(this, horizontalShelves)
 
