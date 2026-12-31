@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,11 +52,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -391,6 +395,9 @@ fun HomeScreen(
                     }
 
                     else -> {
+                        item(key = "zenvy_home_hero") {
+                            ZenvyHomeHero()
+                        }
                         if (!Settings.shared.hideHomeGenreChips || selectedChip != null) {
                             item {
                                 ChipShelf(
@@ -467,6 +474,41 @@ fun HomeScreen(
             isPinned = uiState.speedDialSurprisePinned,
             onDismiss = { showSpeedDialSurpriseMenu = false },
             onSetPinned = viewModel.shared::setSpeedDialSurprisePinned,
+        )
+    }
+}
+
+@Composable
+private fun ZenvyHomeHero() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(Color(0xFF351B2B), Color(0xFF171923), Color(0xFF20283A)),
+                ),
+                shape = RoundedCornerShape(24.dp),
+            )
+            .padding(horizontal = 22.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Text(
+            text = "YOUR MUSIC. YOUR MOOD.",
+            style = MaterialTheme.typography.labelMedium,
+            color = Color(0xFFFFA6C8),
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = "Feel every beat.",
+            style = MaterialTheme.typography.headlineMedium,
+            color = Color.White,
+            fontWeight = FontWeight.ExtraBold,
+        )
+        Text(
+            text = "Discover something that sounds like you.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color(0xFFD4D0D8),
         )
     }
 }
