@@ -85,7 +85,7 @@ on:
 jobs:
   build:
     name: APK
-   runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.variant == 'foss' && 45 || 20 }}
     steps:
       - name: Check out repository
