@@ -1,19 +1,39 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <path android:fillColor="#FF7B145B"
-        android:pathData="M54,10 C67,12 78,25 78,39 C78,50 68,58 54,58 C40,58 30,50 30,39 C30,25 41,12 54,10 Z" />
-    <path android:fillColor="#FFFF5AB7"
-        android:pathData="M15,38 C24,24 42,22 52,32 C61,41 58,55 47,64 C36,73 21,68 15,56 C12,50 12,44 15,38 Z" />
-    <path android:fillColor="#FFE92B9B"
-        android:pathData="M93,38 C84,24 66,22 56,32 C47,41 50,55 61,64 C72,73 87,68 93,56 C96,50 96,44 93,38 Z" />
-    <path android:fillColor="#FFB51B78"
-        android:pathData="M18,70 C25,57 41,53 52,62 C63,71 61,87 49,95 C37,103 22,95 17,83 C15,78 15,74 18,70 Z" />
-    <path android:fillColor="#FFFF79C8"
-        android:pathData="M90,70 C83,57 67,53 56,62 C45,71 47,87 59,95 C71,103 86,95 91,83 C93,78 93,74 90,70 Z" />
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M29,31 C29,29.3 30.3,28 32,28 L76,28 C77.7,28 79,29.3 79,31 L79,36 C79,37 78.6,37.9 77.8,38.5 L45,64 L75,64 C76.7,64 78,65.3 78,67 L78,72 C78,73.7 76.7,75 75,75 L32,75 C30.3,75 29,73.7 29,72 L29,67 C29,66 29.4,65.1 30.2,64.5 L63,39 L32,39 C30.3,39 29,37.7 29,36 Z" />
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="58dp" android:height="88dp" android:gravity="center">
+        <rotate android:fromDegrees="-48" android:toDegrees="-48">
+            <shape android:shape="oval">
+                <gradient android:angle="45" android:startColor="#FFFFB9E3" android:centerColor="#FFF044A8" android:endColor="#FF9D176D" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:width="58dp" android:height="88dp" android:gravity="center">
+        <rotate android:fromDegrees="0" android:toDegrees="0">
+            <shape android:shape="oval">
+                <gradient android:angle="45" android:startColor="#FFFFC9EB" android:centerColor="#FFE83B9D" android:endColor="#FF8E145F" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:width="58dp" android:height="88dp" android:gravity="center">
+        <rotate android:fromDegrees="48" android:toDegrees="48">
+            <shape android:shape="oval">
+                <gradient android:angle="45" android:startColor="#FFFFA8D9" android:centerColor="#FFD82A91" android:endColor="#FF75104F" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:width="58dp" android:height="88dp" android:gravity="center">
+        <rotate android:fromDegrees="90" android:toDegrees="90">
+            <shape android:shape="oval">
+                <gradient android:angle="45" android:startColor="#FFFFD0EF" android:centerColor="#FFE94AA9" android:endColor="#FF92145F" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:width="58dp" android:height="88dp" android:gravity="center">
+        <rotate android:fromDegrees="135" android:toDegrees="135">
+            <shape android:shape="oval">
+                <gradient android:angle="45" android:startColor="#FFFFB5E1" android:centerColor="#FFCA2587" android:endColor="#FF771050" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:drawable="@drawable/ic_launcher_z_glyph" />
+</layer-list>
